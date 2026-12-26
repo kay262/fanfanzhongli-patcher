@@ -6,7 +6,7 @@
 `hasValidAuth` 恒置为 `true`，用于绕过 "User location is not supported" 地区检查。
 
 独立实现，基于 [AvenCores-open-antigravity-patcher](https://github.com/trustybird/AvenCores-open-antigravity-patcher)
-v1.3.8 的补丁定义改写，并扩展到上游尚未支持的 **Antigravity 2.40.0**。
+v1.3.8 的补丁定义改写，并扩展到上游尚未支持的 **Antigravity 2.40.0 – 2.43.1**。
 
 ---
 
@@ -18,6 +18,7 @@ v1.3.8 的补丁定义改写，并扩展到上游尚未支持的 **Antigravity 2
 | 2.37.0 | 215,160,320 | `0x324F4AA` | `0x3b` | disp8 | 已验证 |
 | 2.38.0 | 219,926,168 | `0x33865F4` | `0x3e` | disp8 | 已验证 |
 | 2.40.0 | 230,495,896 | `0x23BE580` | `0x47` | **disp32** | 已验证 |
+| 2.43.1 | 256,059,616 | `0x2588002` | `0x47` | **disp32** | 已验证 |
 
 只覆盖 **Windows x86-64** 的 Antigravity 2.0 Manager。其它组件（IDE / CLI / VS Code 扩展）**不在范围内**。
 
@@ -41,8 +42,9 @@ c6 40 08 01     mov byte ptr [rax+8], 1     ; 直接赋 true
 
 文件大小不变，PE 结构不动。
 
-**版本适配要点**：2.40.0 栈帧变大，编译器把 `mov rdx,[rsp+XX]` 从
-disp8 编码（`48 8b 54 24 70`）改成了 disp32 编码（`48 8b 94 24 90 00 00 00`）。
+**版本适配要点**：2.40.0 起栈帧变大，编译器把 `mov rdx,[rsp+XX]` 从
+disp8 编码（`48 8b 54 24 70`）改成了 disp32 编码（2.40.0 为 `48 8b 94 24 90 00 00 00`，
+2.43.1 为 `48 8b 94 24 98 00 00 00`）。
 旧签名写死了 `48 8b . 24 .` 因此失配。本脚本使用「je 之后 2~16 字节内出现尾锚」
 的宽松签名，同时兼容两种编码，并强制要求**唯一命中**。
 

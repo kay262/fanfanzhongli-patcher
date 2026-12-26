@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.0.1 — 2026-12-26
+
+- 实测验证支持最新版 Antigravity **2.43.1**（Windows x86-64，偏移 `0x2588002`，disp32 `rsp+0x98`）
+- 更新 `README.md` 与 `ag_patch.py` 版本适配记录
+
 ## v1.0.0 — 2026-12-26
 
 - 首次公开版本
