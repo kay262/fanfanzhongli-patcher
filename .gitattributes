@@ -1,0 +1,4 @@
+# 统一换行符，避免 Windows/Linux 协作时 diff 噪音
+* text=auto eol=lf
+*.bat text eol=crlf
+*.py text eol=lf
