@@ -8,6 +8,7 @@
   - `IneligibilityFromResult` ×1：`80 78 08 00` → `48 85 c0 90`
   - `PersonalAuthValidator.Validate` ×1（内置 LS 兜底）：`80 78 08 00 66 90 74 xx` → `c6 40 08 01 90 90 90 90`
 - 与 2.0 版同款安全设计：`.agybak` 备份、SHA256 校验、逐偏移复核、写后复验、失败自动回滚、幂等
+- 新增 `patch_cli.bat` 双击入口（纯 ASCII，运行时解析路径，末尾暂停）
 
 ## v1.0.1 — 2026-12-26
 

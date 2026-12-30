@@ -79,6 +79,7 @@ python ag_patch.py --path "D:\somewhere\antigravity"
 ```
 
 Windows 下可直接双击 `patch.bat`（自动暂停，方便看结果）。
+CLI 版对应双击入口为 `patch_cli.bat`（同一目录，效果等同 `python agy_cli_patch.py`）。
 
 每次 Antigravity 自动更新会覆盖 `language_server.exe`，**补丁失效，重跑一次即可**。  
 注意：更新也会把旧的 `language_server.exe.agybak` 一起清掉，脚本会自动重新生成备份。
@@ -107,6 +108,8 @@ python agy_cli_patch.py --restore       # 从 agy.exe.agybak 回滚
 python agy_cli_patch.py --force         # 若 agy 在运行，自动结束它
 python agy_cli_patch.py --path "E:\app\agy"   # 手动指定目录或 exe
 ```
+
+Windows 下也可直接双击 `patch_cli.bat`（自动暂停，方便看结果）。
 
 每次 agy 自动更新（`auto_updater.go`）会覆盖 `agy.exe`，补丁失效，重跑一次即可。备份在 `agy.exe` 同目录：`agy.exe.agybak`。
 
